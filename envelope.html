@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Love U Animation</title>
+  <style>#clickText {
+  display: none;     /* start me hide */
+  opacity: 0;        /* invisible */
+  font-size: 1.2rem;
+  margin-top: 10px;
+  color: #fff;
+}
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background:pink;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 4rem;
+      overflow: hidden;
+      position: relative;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    /* I LOVE U letters */
+    .letters span {
+      display: inline-block;
+      margin: 0 8px;
+      opacity: 0;
+      transform: scale(0);
+      animation: pop 0.6s ease forwards;
+    }
+
+    .letters span:nth-child(1) { animation-delay: 0.2s; }
+    .letters span:nth-child(2) { animation-delay: 0.4s; }
+    .letters span:nth-child(3) { animation-delay: 0.6s; }
+    .letters span:nth-child(4) { animation-delay: 0.8s; }
+    .letters span:nth-child(5) { animation-delay: 1s; }
+    .letters span:nth-child(6) { animation-delay: 1.2s; }
+    .letters span:nth-child(7) { animation-delay: 1.4s; }
+    .letters span:nth-child(8) { animation-delay: 1.6s; }
+    .letters span:nth-child(9) { animation-delay: 1.8s; }
+
+    @keyframes pop {
+      0% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Dissolve effect */
+    .fade-out span {
+      animation: fadeAway 1s ease forwards;
+    }
+    .fade-out span:nth-child(1) { animation-delay: 0s; }
+    .fade-out span:nth-child(9) { animation-delay: 0s; }
+    .fade-out span:nth-child(2) { animation-delay: 0.3s; }
+    .fade-out span:nth-child(8) { animation-delay: 0.3s; }
+    .fade-out span:nth-child(3) { animation-delay: 0.6s; }
+    .fade-out span:nth-child(7) { animation-delay: 0.6s; }
+    .fade-out span:nth-child(4) { animation-delay: 0.9s; }
+    .fade-out span:nth-child(6) { animation-delay: 0.9s; }
+    .fade-out span:nth-child(5) { animation-delay: 1.2s; }
+
+    @keyframes fadeAway {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2); }
+    }
+
+    /* Envelope */
+    #envelope {
+      font-size: 5rem;
+      cursor: pointer;
+      display: none;
+      opacity: 0;
+      animation: appear 1s ease forwards;
+    }
+
+    /* Letter Popup */
+    #letterPopup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: white;
+      color: black;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 90%;
+      width: 400px;
+      text-align: center;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      opacity: 0;
+      transition: all 0.6s ease;
+      z-index: 10;
+    }
+    #letterPopup.show {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    /* Kiss emoji animation */
+    .kiss {
+      font-size: 2rem;
+      animation: kissAnim 1s infinite alternate;
+    }
+    @keyframes kissAnim {
+      from { transform: scale(1); }
+      to { transform: scale(1.4); }
+    }
+
+    /* Close button */
+    #closeBtn {
+      margin-top: 15px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #ff416c;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Final heart */
+    #finalHeart {
+      font-size: 6rem;
+      color: red;
+      display: none;
+      opacity: 0;
+      animation: appear 1s ease forwards;
+    }
+
+    @keyframes appear {
+      0% { opacity: 0; transform: scale(0); }
+      80% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- I LOVE U text -->
+  <div class="letters" id="letters">
+    <span>I</span>
+    <span>L</span>
+    <span>O</span>
+    <span>V</span>
+    <span>E</span>
+    <span> </span>
+    <span>U</span>
+    <span>U</span>
+    <span>U</span>
+  </div>
+
+  <!-- Envelope -->
+<div id="envelope">✉</div>
+<p id="clickText">Click the envelope</p>
+
+  <!-- Letter Popup -->
+  <div id="letterPopup">
+    <p>
+      میری جان ❤<br>
+      جب بھی میں کہتا ہوں "میں تم سے محبت کرتا ہوں"،  
+      تو یہ صرف لفظ نہیں ہوتے، بلکہ ایک وعدہ ہوتا ہے۔  
+      وعدہ کہ ہر حال میں میرا دل صرف تمہارا رہے گا۔  
+      تم میری مسکراہٹ، میرا سکون، میرا خواب اور میرا جہاں ہو۔  
+      میں ہمیشہ تمہارا رہوں گا۔ 💕  
+    </p>
+    <div class="kiss">😘</div>
+    <button id="closeBtn">close</button>
+  </div>
+
+  <!-- Final Heart -->
+  <div id="finalHeart">❤</div>
+
+  <script>
+    const letters = document.getElementById("letters");
+    const envelope = document.getElementById("envelope");
+    const letterPopup = document.getElementById("letterPopup");
+    const closeBtn = document.getElementById("closeBtn");
+    const finalHeart = document.getElementById("finalHeart");
+
+    // After I LOVE U shows, fade out
+    setTimeout(() => {
+      letters.classList.add("fade-out");
+    }, 3500);
+
+    // After fade out, show envelope
+setTimeout(() => {
+  letters.style.display = "none";
+  envelope.style.display = "block";
+  envelope.style.opacity = "1";
+
+  // Show "Click the envelope" after 1 sec
+  setTimeout(() => {
+    const clickText = document.getElementById("clickText");
+    clickText.style.display = "block";
+    clickText.style.opacity = "1";
+  }, 1000);
+}, 6500);
+
+    // Open envelope -> show letter
+    envelope.addEventListener("click", () => {
+      letterPopup.classList.add("show");
+      // Hide "Click the envelope" text jab envelope open ho
+document.getElementById("clickText").style.display = "none";
+    });
+ 
+  
+    // Close letter -> show final heart
+    closeBtn.addEventListener("click", () => {
+      letterPopup.classList.remove("show");
+      setTimeout(() => {
+        letterPopup.style.display = "none";
+        envelope.style.display = "none";
+        finalHeart.style.display = "block";
+        finalHeart.style.opacity = "1";
+      }, 500);
+    });
+  
+
+
+  const music = document.getElementById("bgMusic");
+
+  // Jab envelope click hoga tabhi music play hoga
+  envelope.addEventListener("click", () => {
+    music.play().catch(err => console.log("Play blocked:", err));
+  });
+
+  // Page band hone par music stop
+  window.addEventListener("beforeunload", () => {
+    music.pause();
+    music.currentTime = 0;
+  });
+
+  </script>
+</body>
+</html>
